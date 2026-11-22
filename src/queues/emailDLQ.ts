@@ -1,8 +1,8 @@
 import { Queue } from "bullmq";
-import { redisConnection } from "../config/redis.js";
+import { producerRedisConnection } from "../config/redis.js";
 
 const emailDLQ = new Queue("emailDLQ", {
-    connection:  redisConnection
+    connection:  producerRedisConnection
 });
 
 export default emailDLQ;

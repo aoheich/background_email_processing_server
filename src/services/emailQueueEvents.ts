@@ -1,10 +1,27 @@
 import { QueueEvents } from "bullmq";
-import { redisConnection } from "../config/redis.js";
+import { workerRedisConnection } from "../config/redis.js";
 import emailQueue from "../queues/emailQueue.js";
 import emailDLQ from "../queues/emailDLQ.js";
 
 const queueEvents = new QueueEvents("emailQ", {
-    connection: redisConnection
+    connection: workerRedisConnection
+})
+
+queueEvents.on("progress", async ({ jobId, data}) => {
+
+    console.log({
+        jobId: jobId,
+        jobProgress: `Progress ${data}%`
+    })
+})
+
+queueEvents.on("completed", async ({jobId}) => {
+    const job = await emailQueue.getJob(jobId);
+
+    console.log({
+        jobId: jobId,
+        jobName: job?.name,
+    })
 })
 
 queueEvents.on("failed", async ({ jobId, failedReason }) => {
@@ -36,3 +53,5 @@ queueEvents.on("failed", async ({ jobId, failedReason }) => {
     }
 
 });
+
+export default queueEvents;

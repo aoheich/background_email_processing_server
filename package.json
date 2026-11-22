@@ -6,7 +6,7 @@
   "scripts": {
     "test": "vitest",
     "testscript": "tsx src/test.ts",
-    "worker": "tsx watch src/workers/worker.ts",
+    "worker": "tsx src/workers/worker.ts",
     "start": "tsx watch --clear-screen=false src/server.ts"
   },
   "keywords": [],
