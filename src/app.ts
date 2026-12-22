@@ -10,17 +10,13 @@ const app = express();
 
 app.use(express.json());
 
-app.get("/health", async (req: Request, res: Response, next: NextFunction) => {
-    res.status(200).json("good")
-})
-
-app.post("/test", async (req: Request<{}, {}, { name: string, email: string }>, res, next) => {
-    const { name, email } = req.body
+app.post("/test", async (req: Request<{}, {}, { name: string, email: string, operationId: string }>, res, next) => {
+    const { name, email, operationId } = req.body
     let html = `<h1>Hello ${name}</h1>
                 <p>test email</p>`;
     let subject = "TESTS"
 
-    const job = await addEmailJob(email, subject, html, "bulk-email")
+    const job = await addEmailJob(email, subject, html, "welcome-email", operationId)
     res.status(202).json({
         message: "Job added",
         jobId: job.id!

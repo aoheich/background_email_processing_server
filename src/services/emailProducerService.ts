@@ -1,11 +1,10 @@
 import emailQueue from "../queues/emailQueue.js";
 import { AppError } from "../types/appError.js";
-import { randomUUID } from "crypto";
-const addEmailJob = (email: string, subject: string, html: string, jobName: string) => {
+
+const addEmailJob = (email: string, subject: string, html: string, jobName: string, operationId: string) => {
     
-    const operationId = randomUUID();
     let priority: number;
-    let delay = 0;
+    let delay: number = 0; // delay = 0 learning purposes 
 
     switch (jobName) {
         case "welcome-email": {
@@ -21,7 +20,7 @@ const addEmailJob = (email: string, subject: string, html: string, jobName: stri
             break;
         }
         case "promotional-email": {
-            priority = 10;
+            priority = 5;
             break;
         }
          case "delayed-email": {
@@ -31,7 +30,6 @@ const addEmailJob = (email: string, subject: string, html: string, jobName: stri
         }
         case "bulk-email": {
             priority = 1;
-            delay = 0;
             break;
         }
         default: {  
